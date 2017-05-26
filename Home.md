@@ -9,7 +9,7 @@ The lightgrep wrapper for liblightgrep provides a simpler interface for using li
 ### `regex_settings_t`
 Configure your regular expression settings as desired:
 
-* `encoding` - "UTF-8" or "UTF-16LE", maybe more.
+* `string encoding` - "UTF-8", "UTF-16LE", maybe more.
 * `bool is_case_insensitive` - upper/lower case sensitivity.
 * `bool is_fixed_string` - false for grep, true for fixed-string, use grep.
 
