@@ -22,8 +22,8 @@ Configure your regular expression settings as desired:
 Interfaces:
 
 * `lw_t::get()` - Get the singleton lightgrep wrapper.
-* `string add_exp_def(string regex, regex_settings_t settings, callback_function f)` - Add a regular expression definition.  Returns "" if okay else error message.
-* `finalize_exp_def()` - Finalize the regular expression definitions so they can be used.
+* `string add_regex(string regex, regex_settings_t settings, callback_function f)` - Add a regular expression definition.  Returns "" if okay else error message.
+* `finalize_regex()` - Finalize the regular expression definitions so they can be used.
 * `lw_scanner_t* scanner = new_scanner()` - Get a threadsafe scanner.  Delete it when done to avoid a memory leak.
 
 ### `lw_scanner_t`
