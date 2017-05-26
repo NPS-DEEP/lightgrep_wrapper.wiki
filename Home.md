@@ -29,8 +29,8 @@ Interfaces:
 ### `lw_scanner_t`
 Once the regular expression definitions and callbacks are set up and finalized and you have obtained a scanner instance from `lw_t` for your thread, you may begin scanning.  Here are the scanner interfaces:
 
-* `scan(unsigned char* buffer, size_t count)` - Scan bytes.  Your callback functions will process the scan hits.  Call this repeatedly to scan streams that are larger than your buffer.
-* `scan_fence(unsigned char* buffer, size_t count)` - Scan bytes but only accept scan hits that started before the fence.  Do not start tracking potential hits after the fence.
+* `scan(char* buffer, size_t count)` - Scan bytes.  Your callback functions will process the scan hits.  Call this repeatedly to scan streams that are larger than your buffer.
+* `scan_fence(char* buffer, size_t count)` - Scan bytes but only accept scan hits that started before the fence.  Do not start tracking potential hits after the fence.
 * `scan_finalize()` - End scanning, accepting any active hits that are valid.
 
 ### The Callback Function
