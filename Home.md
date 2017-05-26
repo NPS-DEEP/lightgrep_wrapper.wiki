@@ -7,7 +7,7 @@ The lightgrep wrapper for liblightgrep provides a simpler interface for using li
 
 ## Lightgrep Wrapper API
 ### `regex_settings_t`
-Configure your regular expression settings as desired:
+Configure your regular expression settings for each regular expression as desired:
 
 * `string encoding` - "UTF-8", "UTF-16LE", maybe more.
 * `bool is_case_insensitive` - upper/lower case sensitivity.
