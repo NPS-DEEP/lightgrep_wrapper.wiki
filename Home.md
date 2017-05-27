@@ -5,6 +5,15 @@ The lightgrep wrapper for liblightgrep provides a simpler interface for using li
 * Callback table management is hidden.
 * Lightgrep interfaces are decoupled and are not exposed.
 
+## Basic Usage
+Here is the basic workflow:
+
+* Obtain a singleton `lw_t` lightgrep wrapper instance.
+* Add regular expressions to scan for, providing callback functions to process hits.
+* Finalize the regular expression engine.
+* Obtain a `lw_scanner_t` scanner instance to scan data with.
+* Scan data.  During the scan, scan hits will call your callback functions.
+
 ## Lightgrep Wrapper API
 ### `regex_settings_t`
 Configure your regular expression settings for each regular expression as desired:
