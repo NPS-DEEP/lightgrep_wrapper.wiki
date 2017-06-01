@@ -15,6 +15,11 @@ Here is the basic workflow:
 * Scan data.  During the scan, scan hits will call your callback functions.
 
 ## Lightgrep Wrapper API
+**These notes are old.**
+
+* For API please see file `src/lightgrep_wrapper.hpp`.
+* For usage please see file `test/tests.cpp`.
+
 ### `regex_settings_t`
 Configure your regular expression settings for each regular expression as desired:
 
