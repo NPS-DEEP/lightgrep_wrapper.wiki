@@ -41,3 +41,15 @@ Compiler:
 
     ../configure --prefix=/home/bdallen/work/local --with-gmp=/home/bdallen/work/local --with-mpfr=/home/bdallen/work/local --with-mpc=/home/bdallen/work/local
 
+No, try this instead:  From https://gcc.gnu.org/wiki/FAQ#configure
+
+    ./contrib/download_prerequisites
+    mkdir gcc_build
+    cd gcc_build
+    ../configure --prefix=/home/bdallen/work/local
+
+No, disable 32-bit configuration:
+
+    ../configure --prefix=/home/bdallen/work/local --disable-multilib
+    
+
