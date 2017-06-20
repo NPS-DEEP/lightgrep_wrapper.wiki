@@ -27,3 +27,11 @@ Ref. https://gcc.gnu.org/install/index.html.
 
       wget https://sourceforge.net/projects/boost/files/boost/1.49.0/boost_1_49_0.tar.bz2
       tar jxf boost_1_49_0.tar.bz2
+
+# Install ICU
+
+    svn export http://source.icu-project.org/repos/icu/icu/tags/release-49-1-2/
+    cd release-49-1-2/source
+    ./configure --prefix=/home/bdallen/work/local
+    make
+    make install
