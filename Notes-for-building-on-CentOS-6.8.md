@@ -1,4 +1,4 @@
-The CentOS 6.8 compiler is too old.
+**lightgrep_wrapper** requires liblightgrep which requires a newer GCC and also BOOST and ICU.
 
 # Build a newer compiler, GCC 4.6+
 Ref. https://gcc.gnu.org/install/index.html.
@@ -35,3 +35,24 @@ Ref. https://gcc.gnu.org/install/index.html.
     ./configure --prefix=/home/bdallen/work/local
     make
     make install
+
+# install autoconf
+liblightrep command `autoreconf -fi` requires autoconf 2.64+.
+
+    mkdir autotools; cd autotools
+    wget ftp://ftp.gnu.org/pub/gnu/autoconf/autoconf-2.64.tar.gz
+    tar -xvzf autoconf-2.64.tar.gz
+    cd autoconf-2.64
+    mkdir ~/work/autotools
+    ./configure --prefix=/home/bdallen/work/autotools
+    make
+    make install
+
+# Install liblightgrep
+Ref. https://github.com/strozfriedberg/liblightgrep/blob/master/BUILD.md
+
+    git clone --recursive git://github.com/LightboxTech/liblightgrep.git
+    cd liblightgrep
+    ~/work/autotools/bin/autoreconf -fi
+
+    
