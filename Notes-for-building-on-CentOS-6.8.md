@@ -22,3 +22,8 @@ Ref. https://gcc.gnu.org/install/index.html.
       make install
 
 # Install Boost 1.4.9+
+
+* Get Boost
+
+      wget https://sourceforge.net/projects/boost/files/boost/1.49.0/boost_1_49_0.tar.bz2
+      tar jxf boost_1_49_0.tar.bz2
