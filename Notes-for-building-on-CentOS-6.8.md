@@ -9,6 +9,12 @@ Ref. https://gcc.gnu.org/install/index.html.
       tar -xvzf gcc-4.6.4.tar.gz
       cd gcc-4.6.4
 
+  Looks like 4.6.4 is too old, can't parse thread.h:28: constructor that calls another constructor.  Use 4.7.4:
+
+      wget http://www.netgull.com/gcc/releases/gcc-4.7.4/gcc-4.7.4.tar.bz2
+      tar jxf gcc-4.7.4.tar.bz2
+      cd gcc-4.7.4
+
 * Get requisite packages, ref. https://gcc.gnu.org/wiki/FAQ#configure:
 
       ./contrib/download_prerequisites
