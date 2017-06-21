@@ -1,19 +1,18 @@
 **lightgrep_wrapper** requires liblightgrep which requires a newer GCC and also BOOST and ICU.
 
-# Build a newer compiler, GCC 4.6+
+# Build a newer compiler
+
 Ref. https://gcc.gnu.org/install/index.html.
+
+Note: liblightgrep recommends GCC 4.6+, but code uses set::emplace which requires 4.8.0+ so use GCC 4.9.4.
+
+Also note: 4.9.4 does not yet support constructor that calls another constructor, so change liblightgrep code in thread.h:28 and 30 to not do this.
 
 * Get GCC:
 
-      wget http://www.netgull.com/gcc/releases/gcc-4.6.4/gcc-4.6.4.tar.gz
-      tar -xvzf gcc-4.6.4.tar.gz
-      cd gcc-4.6.4
-
-  Looks like 4.6.4 is too old, can't parse thread.h:28: constructor that calls another constructor.  Use 4.7.4:
-
-      wget http://www.netgull.com/gcc/releases/gcc-4.7.4/gcc-4.7.4.tar.bz2
-      tar jxf gcc-4.7.4.tar.bz2
-      cd gcc-4.7.4
+      wget http://www.netgull.com/gcc/releases/gcc-4.9.4/gcc-4.9.4.tar.bz2
+      tar jxf gcc-4.9.4.tar.bz2
+      cd gcc-4.9.4
 
 * Get requisite packages, ref. https://gcc.gnu.org/wiki/FAQ#configure:
 
@@ -39,15 +38,6 @@ Ref. https://gcc.gnu.org/install/index.html.
       export BOOST_ROOT=/home/bdallen/work/local_boost
       export LD_LIBRARY_PATH=/home/bdallen/work/local_boost/lib    // for liblightgrep's configure.ac
 
-
-# Install ICU
-
-    svn export http://source.icu-project.org/repos/icu/icu/tags/release-49-1-2/
-    cd release-49-1-2/source
-    ./configure --prefix=/home/bdallen/work/local
-    make
-    make install
-
 # install autoconf
 liblightrep command `autoreconf -fi` requires autoconf 2.64+.  Also, the beginning of configure.ac needs hacked to accept the unused default version of autoconf:
 
@@ -65,10 +55,21 @@ Ref. https://github.com/strozfriedberg/liblightgrep/blob/master/BUILD.md
 
     git clone --recursive git://github.com/LightboxTech/liblightgrep.git
     cd liblightgrep
-    // hack line 3 of configure.ac to accept 2.63 instead of 2.64.
+    // Hack line 3 of configure.ac to accept 2.63 instead of 2.64.
     ~/work/autotools/bin/autoreconf -fi     // still use the newly generated 2.64
+    // Also change thread.h:38 and 40 to not call constructor from constructor.
 
     export PKG_CONFIG_PATH=/home/bdallen/work/local/lib/pkgconfig
 
     ../configure CC=/home/bdallen/work/local/bin/gcc CXX=/home/bdallen/work/local/bin/c++ LDFLAGS=-L/home/bdallen/work/local/lib --prefix=/home/bdallen/work/local
-    
+
+# Install lightgrep_wrapper
+
+    git clone https://github.com/NPS-DEEP/lightgrep_wrapper.git
+    ./bootstrap.sh
+    mkdir build
+    cd build
+    ../configure --prefix=/home/bdallen/work/local
+    make
+    make install
+
