@@ -27,6 +27,12 @@ Ref. https://gcc.gnu.org/install/index.html.
 
       wget https://sourceforge.net/projects/boost/files/boost/1.49.0/boost_1_49_0.tar.bz2
       tar jxf boost_1_49_0.tar.bz2
+      ./bootstrap.sh --prefix=/home/work/local_boost
+      ./b2
+      ./b2 install
+      export BOOST_ROOT=/home/bdallen/work/local_boost
+      export LD_LIBRARY_PATH=/home/bdallen/work/local_boost/lib    // for liblightgrep's configure.ac
+
 
 # Install ICU
 
@@ -37,7 +43,7 @@ Ref. https://gcc.gnu.org/install/index.html.
     make install
 
 # install autoconf
-liblightrep command `autoreconf -fi` requires autoconf 2.64+.
+liblightrep command `autoreconf -fi` requires autoconf 2.64+.  Also, the beginning of configure.ac needs hacked to accept the unused default version of autoconf:
 
     mkdir autotools; cd autotools
     wget ftp://ftp.gnu.org/pub/gnu/autoconf/autoconf-2.64.tar.gz
@@ -53,6 +59,10 @@ Ref. https://github.com/strozfriedberg/liblightgrep/blob/master/BUILD.md
 
     git clone --recursive git://github.com/LightboxTech/liblightgrep.git
     cd liblightgrep
-    ~/work/autotools/bin/autoreconf -fi
+    // hack line 3 of configure.ac to accept 2.63 instead of 2.64.
+    ~/work/autotools/bin/autoreconf -fi     // still use the newly generated 2.64
 
+    export PKG_CONFIG_PATH=/home/bdallen/work/local/lib/pkgconfig
+
+    ../configure CC=/home/bdallen/work/local/bin/gcc CXX=/home/bdallen/work/local/bin/c++ LDFLAGS=-L/home/bdallen/work/local/lib --prefix=/home/bdallen/work/local
     
