@@ -39,7 +39,7 @@ Also note: 4.9.4 does not yet support constructor that calls another constructor
       export LD_LIBRARY_PATH=/home/bdallen/work/local_boost/lib    // for liblightgrep's configure.ac
 
 # install autoconf
-liblightrep command `autoreconf -fi` requires autoconf 2.64+.  Also, the beginning of configure.ac needs hacked to accept the unused default version of autoconf:
+liblightgrep command `autoreconf -fi` requires autoconf 2.64+.  Also, the beginning of configure.ac needs hacked to accept the unused default version of autoconf:
 
     mkdir autotools; cd autotools
     wget ftp://ftp.gnu.org/pub/gnu/autoconf/autoconf-2.64.tar.gz
