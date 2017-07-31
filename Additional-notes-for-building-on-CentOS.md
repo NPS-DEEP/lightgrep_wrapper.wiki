@@ -12,6 +12,7 @@ Ref https://github.com/NPS-DEEP/lightgrep_wrapper/wiki/Notes-for-building-on-Cen
       mkdir build; cd build
       ../configure --prefix=/home/bdallen/work/local
 * Configure bulk_extractor
+
   Ensure that environment variables are set up:
 
       export BOOST_ROOT=/home/bdallen/work/local_boost
