@@ -12,6 +12,21 @@ Ref https://github.com/NPS-DEEP/lightgrep_wrapper/wiki/Notes-for-building-on-Cen
       mkdir build; cd build
       ../configure --prefix=/home/bdallen/work/local
 * Configure bulk_extractor
+  Ensure that environment variables are set up:
 
+      export BOOST_ROOT=/home/bdallen/work/local_boost
+      export LD_LIBRARY_PATH=/home/bdallen/work/local/lib:/home/bdallen/work/local/lib64
+      export PKG_CONFIG_PATH=/home/bdallen/work/local/lib/pkgconfig
+
+  Fix `bulk_extractor/configure.ac` to find libraries that lightgrep needs by placing this line before line `if test x"$lightgrep" == x"yes"; then`:
+
+      LIBS="-licuuc -licudata $LIBS"
+
+  Build bulk_extractor with lightgrep instead of flex:
+
+      sh bootstrap.sh
       mkdir build; cd build
-      ../configure --disable-flexscanners --enable-lightgrep --prefix=/home/bdallen/work/local CPPFLAGS=-I$HOME/work/local/include LDFLAGS=-L$HOME/work/local/lib
+      ../configure --prefix=/home/bdallen/work/local  --disable-flexscanners --enable-lightgrep
+      make
+
+  At this point, you might run `bulk_extractor` from 
