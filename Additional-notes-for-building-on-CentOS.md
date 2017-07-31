@@ -29,4 +29,4 @@ Ref https://github.com/NPS-DEEP/lightgrep_wrapper/wiki/Notes-for-building-on-Cen
       ../configure --prefix=/home/bdallen/work/local  --disable-flexscanners --enable-lightgrep
       make
 
-  At this point, you might run `bulk_extractor` from 
+  At this point, you might run `bulk_extractor` from `build/src/bulk_extractor` rather than installing it with `make install`.
