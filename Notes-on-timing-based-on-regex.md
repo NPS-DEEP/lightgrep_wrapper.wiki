@@ -28,5 +28,5 @@ EMAIL | {1,256} | 0.7s
 
 ## Conclusions
 
-1) Do not leave patterns unbound.
+1) Do not leave pattern match length unbound.
 1) U_EMAIL unbound performance does not make sense.
