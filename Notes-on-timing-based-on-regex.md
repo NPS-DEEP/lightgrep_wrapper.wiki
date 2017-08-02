@@ -5,6 +5,8 @@ The regex pattern impacts scan speed.  The following measurements are taken on s
 * `+` means 1 or more of a pattern for unlimited match length
 * `{1,64}` means 1 to 63, `1,256` means 1 to 255 of a pattern for limited match length.
 
+## UTF16 pattern of letters
+
 Encoding | Match Length | Time
 --- | --- | ---
 UTF-16LE | + | 1m 33s
@@ -13,7 +15,18 @@ UTF-16LE | {1,64} | 0.25s
 UTF-16LE | {1,256} | 0.55s
 U_EMAIL | {1,64} | 0.25s
 
-Conclusions
+## UTF8 pattern of `aaa@aaaaaaaaa...`
+
+* EMAIL represents encoding for a UTF8 email pattern.
+
+Encoding | Match Length | Time
+--- | --- | ---
+EMAIL | + | 1m 9s
+EMAIL | {1,64} | 0.2s
+EMAIL | {1,256} | 0.7s
+
+
+## Conclusions
 
 1) Do not leave patterns unbound.
 1) U_EMAIL unbound performance does not make sense.
