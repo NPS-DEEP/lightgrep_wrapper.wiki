@@ -1,0 +1,19 @@
+The regex pattern impacts scan speed.  The following measurements are taken on specific 64K byte patterns using the bulk_extractor lightgrep email regex.
+
+* UTF-16LE represents lightgrep UTF16 mode.
+* U_EMAIL represents a UTF8 encoding of a UTF16 pattern using `\0` characters.
+* `+` means 1 or more of a pattern for unlimited match length
+* `{1,64}` means 1 to 63, `1,256` means 1 to 255 of a pattern for limited match length.
+
+Encoding | Match Length | Time
+--- | --- | ---
+UTF-16LE | + | 1m 33s
+U_EMAIL | + | 0.056s
+UTF-16LE | {1,64} | 0.25s
+UTF-16LE | {1,256} | 0.55s
+U_EMAIL | {1,64} | 0.25s
+
+Conclusions
+
+1) Do not leave patterns unbound.
+1) U_EMAIL unbound performance does not make sense.
