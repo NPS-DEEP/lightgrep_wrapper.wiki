@@ -83,4 +83,5 @@ To install be_scan, which uses lightgrep_wrapper, on CentOS 6.8:
     ../configure --prefix=/home/bdallen/work/local
     make
     make install  // before make check for python tests
+    export LD_LIBRARY_PATH=/home/bdallen/work/local/lib64   // so libbe_scan.so can find GCC's libstdc++.so.6
     make check
