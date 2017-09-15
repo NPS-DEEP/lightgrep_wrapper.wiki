@@ -8,13 +8,13 @@ The lightgrep wrapper for liblightgrep provides a simpler interface for using li
 ## Basic Usage
 Here is the basic workflow:
 
-* Obtain a singleton `lw_t` lightgrep wrapper instance.
-* Add regular expressions to scan for, providing callback functions to process hits.
-* Finalize the regular expression engine.
-* Obtain a `lw_scanner_t` scanner instance to scan data with.
-* Scan data.  During the scan, scan hits will call your callback functions.
+1) Obtain a `lw_scanner_program_t` scanner program instance and configure it:
+    1) Add regular expressions and callback functions.
+    1) Finalize the program.
+1) Obtain a `lw_scanner_t` scanner instance.
+1) Scan buffers of data.  During the scan, scan hits will call your respective callback functions.  Write these functions to consume your scan hits.
 
-For API please see file `src/lightgrep_wrapper.hpp`.  For example usage please see file `test/tests.cpp`.
+For more information on the API, please see the [[lightgrep_wrapper library]].  For **C++** usage, please see header file `src/lightgrep_wrapper.hpp`.  For example usage please see the test file `test/tests.cpp`.
 
 # Requirements
 
