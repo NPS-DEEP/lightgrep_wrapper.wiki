@@ -7,9 +7,24 @@ The lightgrep_wrapper library provides simple interfaces to the liblightgrep too
 ## The callback function
 Prepare callback functions to go with your regular expressions:
 
-    typedef void (*scan_callback_function_t)(const uint64_t start,
-                                             const uint64_t size,
-                                             void* user_data);
+    /**
+     * This is the typedef for user-provided scan callback functions with
+     * user data.
+     *
+     * The function returns the start and size of the match data and a pointer
+     * to your user data which you provided when you created your scanner
+     * instance.
+     *
+     * Parameters:
+     *   start - Start offset of the scan hit with respect to the beginning
+     *           of the scan stream.
+     *   size - The size of the scan hit data.
+     *   user_data - The user data provided to lw_scanner_t.  Use this to
+     *           save information about matches.
+     */
+        typedef void (*scan_callback_function_t)(const uint64_t start,
+                                                 const uint64_t size,
+                                                 void* user_data);
 
 Write functions that expect a stream offset value, a match size, and a pointer to your user data.  See examples in the  `test/` directory for example usage.  Additional usage is available in the lightgrep branch of the *be_scan* tool at https://github.com/NPS-DEEP/be_scan.
 
@@ -55,7 +70,6 @@ Once done adding regular expressions, call finalize_program:
      *                     liblightgrep.
      */
     void finalize_program(bool is_determinized);
-  };
 
 Once finalized, you can create scanners and you can no longer add more regular expressions.
 
