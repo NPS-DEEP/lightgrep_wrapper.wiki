@@ -4,6 +4,9 @@ The lightgrep_wrapper library provides simple interfaces to the liblightgrep too
 * Create scanner instances and scan data streams for matches.
 * Use the `read_buffer` helper function inside your callback function to read actual match data.
 
+# lightgrep_wrapper Header File
+The lightgrep_wrapper header file is at [src/lightgrep_wrapper.hpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/src/lightgrep_wrapper.hpp).  This section describes its interfaces.
+
 ## The callback function
 Prepare callback functions to go with your regular expressions:
 
