@@ -17,7 +17,12 @@ Here is the basic **lightgrep_wrapper** workflow:
 1) Obtain a `lw_scanner_t` scanner instance.
 1) Scan buffers of data.  During the scan, scan hits will call your respective callback functions.  Write these functions to consume your scan hits.
 
-For more information on the **lightgrep_wrapper** API, please see the [[lightgrep_wrapper library]].  For **C++** usage, please see header file `src/lightgrep_wrapper.hpp`.  For example usage please see the test file `test/tests.cpp`.
+## Additional Resources
+
+* The **lightgrep_wrapper** API is described here: [[lightgrep_wrapper library]].
+* The **C++** header file is here: `src/lightgrep_wrapper.hpp`.
+* For example usage please see the test file `test/tests.cpp`.
+* Also, please refer to the *be_scan* tool, here: [[https://github.com/NPS-DEEP/be_scan]] for a reference implementation of **lightgrep_wrapper**.  The *be_scan* tool implements some of the scanners in *bulk_extractor*.  *bulk_extractor* is available here: https://github.com/simsong/bulk_extractor.
 
 # Requirements
 
