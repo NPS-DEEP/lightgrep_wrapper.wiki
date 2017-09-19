@@ -19,7 +19,7 @@ Here is the basic **lightgrep_wrapper** workflow:
 
 ## Additional Resources
 
-* The **lightgrep_wrapper** API is described here: [[lightgrep_wrapper library]].
+* The **lightgrep_wrapper** API is described here: [[lightgrep_wrapper API]].
 * The **C++** header file is here: `src/lightgrep_wrapper.hpp`.
 * For example usage please see the test file `test/tests.cpp`.
 * Also, please refer to the *be_scan* tool, here: [[https://github.com/NPS-DEEP/be_scan]] for a reference implementation of **lightgrep_wrapper**.  The *be_scan* tool implements some of the scanners in *bulk_extractor*.  *bulk_extractor* is available here: https://github.com/simsong/bulk_extractor.
