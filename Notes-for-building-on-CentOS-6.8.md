@@ -79,7 +79,9 @@ Ref. https://github.com/strozfriedberg/liblightgrep/blob/master/BUILD.md
 To install be_scan, which uses lightgrep_wrapper, on CentOS 6.8:
 
     git clone https://github.com/NPS-DEEP/be_scan.git
-    git checkout lightgrep
+    cd be_scan
+    ./bootstrap.sh
+    mkdir build; cd build
     ../configure --prefix=/home/bdallen/work/local
     make
     make install  // before make check for python tests
