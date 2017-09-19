@@ -1,4 +1,4 @@
-The lightgrep_wrapper library provides simple interfaces to the liblightgrep tool, [[https://github.com/jonstewart/liblightgrep]].  Use it as follows:
+The lightgrep_wrapper library provides simple interfaces to the liblightgrep tool available at [[https://github.com/jonstewart/liblightgrep]].  Use it as follows:
 
 * Create a lightgrep_wrapper scanner program and configure it with regular expressions and callback functions.
 * Create scanner instances and scan data streams for matches.
@@ -92,7 +92,7 @@ Create a scanner object, providing a constant reference to the scanner program a
     lw_scanner_t(const lw_scanner_program_t& scanner_program,
                  void* user_data);
 
-If the scanner program has not been initialized the scanner will fail.  You may check to see if the scanner initialized correctly:
+If the scanner program has not been initialized the scanner will fail.  You may check `program_is_finalized` to see if the scanner initialized correctly:
 
     /**
      * True when the scanner program has been finalized.  The scanner will
