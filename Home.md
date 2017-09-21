@@ -6,7 +6,11 @@ The **lightgrep_wrapper** library wraps **liblightgrep** to provide a simple reg
 * Callback table management is hidden.
 * Internal lightgrep interfaces are decoupled and are not exposed.
 
-For more information on liblightgrep and its regular expression syntax, please see [[http://strozfriedberg.github.io/liblightgrep/]] and [[https://github.com/LightboxTech/liblightgrep]].
+For more information on liblightgrep:
+
+* Repository: https://github.com/LightboxTech/liblightgrep
+* Lightgrep Cheat Sheet: http://strozfriedberg.github.io/liblightgrep/resources/LightgrepSyntaxCheatSheet.pdf
+* Lightgrep syntax and other info: http://strozfriedberg.github.io/liblightgrep
 
 ## Basic Usage
 Here is the basic **lightgrep_wrapper** workflow:
