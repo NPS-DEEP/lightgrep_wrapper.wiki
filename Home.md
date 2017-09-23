@@ -43,4 +43,4 @@ Obtain **lightgrep_wrapper** from GitHub:
     git clone https://github.com/NPS-DEEP/lightgrep_wrapper.git
 Build:
 
-    configure; make; make install
+    ./bootstrap.sh; configure; make; make install
