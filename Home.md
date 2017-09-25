@@ -8,18 +8,16 @@ The **lightgrep_wrapper** library wraps **liblightgrep** to provide a simple reg
 
 For more information on liblightgrep:
 
-* Repository: https://github.com/LightboxTech/liblightgrep
+* Repository: https://github.com/strozfriedberg/liblightgrep
 * Lightgrep Cheat Sheet: http://strozfriedberg.github.io/liblightgrep/resources/LightgrepSyntaxCheatSheet.pdf
 * Lightgrep syntax and other info: http://strozfriedberg.github.io/liblightgrep
 
 ## Basic Usage
 Here is the basic **lightgrep_wrapper** workflow:
 
-1) Obtain a `lw_scanner_program_t` scanner program instance and configure it:
-    1) Add regular expressions and callback functions.
-    1) Finalize the program.
-1) Obtain a `lw_scanner_t` scanner instance.
-1) Scan buffers of data.  During the scan, scan hits will call your respective callback functions.  Write these functions to consume your scan hits.
+1) Obtain a `lw_scanner_program_t` scanner program instance, add regular expressions and callback functions to it, and finalize it.
+1) Obtain a `lw_scanner_t` scanner instance and use it to scan buffers of data.
+1) During the scan, scan hits will call your respective callback functions.  Write these functions to consume your scan hits.
 
 ## Additional Resources
 
@@ -27,20 +25,3 @@ Here is the basic **lightgrep_wrapper** workflow:
 * The **C++** header file is here: `src/lightgrep_wrapper.hpp`.
 * For example usage please see the test file `test/tests.cpp`.
 * Also, please refer to the *be_scan* tool, here: [[https://github.com/NPS-DEEP/be_scan]] for a reference implementation of **lightgrep_wrapper**.  The *be_scan* tool implements some of the scanners in *bulk_extractor*.  *bulk_extractor* is available here: https://github.com/simsong/bulk_extractor.
-
-# Requirements
-
-* **lightgrep_wrapper** requires **liblightgrep**.
-* **liblightgrep** requires:
-
-  * GCC 4.6+ or Clang 3.1+
-  * Boost headers 1.49+
-  * ICU 1.48+
-
-# Download
-Obtain **lightgrep_wrapper** from GitHub:
-
-    git clone https://github.com/NPS-DEEP/lightgrep_wrapper.git
-Build:
-
-    ./bootstrap.sh; configure; make; make install
