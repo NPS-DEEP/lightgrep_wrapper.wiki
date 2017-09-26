@@ -1,35 +1,22 @@
-The lightgrep_wrapper library provides simple interfaces to the liblightgrep tool available at [[https://github.com/jonstewart/liblightgrep]].  Use it as follows:
+The lightgrep_wrapper library provides simple interfaces to the liblightgrep tool available at [[https://github.com/jonstewart/liblightgrep]].  The C++ header file is available at [src/lightgrep_wrapper.hpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/src/lightgrep_wrapper.hpp).  Example usage is available in [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp).
 
-* Create a lightgrep_wrapper scanner program and configure it with regular expressions and callback functions.
-* Create scanner instances and scan data streams for matches.
-* Use the `read_buffer` helper function inside your callback function to read actual match data.
+Here is the basic lightgrep_wrapper usage workflow:
 
-# lightgrep_wrapper Header File
-The lightgrep_wrapper header file is at [src/lightgrep_wrapper.hpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/src/lightgrep_wrapper.hpp).  This section describes its interfaces.
+1) Create a lightgrep_wrapper scanner program and configure it with regular expressions and callback functions.
+1) Create scanner instances and scan data streams for matches.  On matches use the `read_buffer` helper function inside your callback function to read actual match data and use your callback function to consume the match.
 
-## The callback function
-Prepare callback functions to go with your regular expressions:
+# Working with the Callback Function
+Prepare callback functions to go with your regular expressions.  On a regex match, its associated callback function will be called.  Here is the syntax of a callback function:
 
-    /**
-     * This is the typedef for user-provided scan callback functions with
-     * user data.
-     *
-     * The function returns the start and size of the match data and a pointer
-     * to your user data which you provided when you created your scanner
-     * instance.
-     *
-     * Parameters:
-     *   start - Start offset of the scan hit with respect to the beginning
-     *           of the scan stream.
-     *   size - The size of the scan hit data.
-     *   user_data - The user data provided to lw_scanner_t.  Use this to
-     *           save information about matches.
-     */
-        typedef void (*scan_callback_function_t)(const uint64_t start,
-                                                 const uint64_t size,
-                                                 void* user_data);
+    typedef void (*scan_callback_function_t)(const uint64_t start,
+                                             const uint64_t size,
+                                             void* user_data);
 
-Write functions that expect a stream offset value, a match size, and a pointer to your user data.  See examples in the  `test/` directory for example usage.  Additional usage is available in the lightgrep branch of the *be_scan* tool at https://github.com/NPS-DEEP/be_scan.
+where
+
+* `start` is the offset of the scan hit with respect to the beginning of your scan stream.
+* `size` is the size of the scan hit.
+* `user_data` is your user data.  You consume the match using information in `user_data`.  In [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp), `user_data` contains buffer pointers suitable for printing matches directly.  In *be_scan* at https://github.com/NPS-DEEP/be_scan/blob/master/src/scanner_data.hpp, `user_data` includes a pointer to a Artifacts queue, and matches are consumed by enqueuing artifacts on this queue which are consumed at its interface layer after the scan completes. 
 
 ## The Scanner Program
 Use a scanner program object to build a scanner program.  Here is the constructor:
