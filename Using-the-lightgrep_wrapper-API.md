@@ -19,121 +19,64 @@ where
 * `user_data` is your user data.  You consume the match using information in `user_data`.  In [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp), `user_data` contains buffer pointers suitable for printing matches directly.  In *be_scan* at https://github.com/NPS-DEEP/be_scan/blob/master/src/scanner_data.hpp, `user_data` includes a pointer to an Artifacts queue.  The callback function pushes to this Artifacts queue.  The Artifacts queue is consumed when the *be_scan* interface is used to pull from it.
 
 ## The Scanner Program
-Use a scanner program object to build a scanner program.  Here is the constructor:
+The lightgrep wrapper scanner program `lw_scanner_program_t` contains the regular expressions and the callback functions that `scanner_t` scanners will use.  The scanner program has two states:
+* Before `finalize_program`: Call `add_regex` to add regular expressions and callback functions.  You cannot create `scanner_t` objects from scanner programs that have not been finalized.
+* After `finalize_program`: Create `scanner_t` objects that use the scanner program.  Calls to `add_regex` will fail.
 
-    /**
-     * Begin a scanner program instance.
-     */
-    lw_scanner_program_t();
+Here are the `lw_scanner_program_t` interfaces:
 
-  Call add_regex to add regular expressions to scan for:
+* `lw_scanner_program = lw_scanner_program_t()`
 
-    /**
-     * Add a regular expression to scan for.
-     *
-     * Parameters:
-     *   regex - The regular expression text.
-     *   character_encoding - Encoding, for example UTF-8, UTF-16LE.
-     *   is_case_insensitive - Select upper/lower case insensitivity.
-     *   is_fixed_string - false=grep, true=fixed-string.  Use false.
-     *   callback_function - The function to call to service hits associated
-     *                       with this regular expression.
-     *
-     * Returns:
-     *   "" if accepted else error text on failure.
-     */
-    std::string add_regex(const std::string& regex,
-                          const std::string& character_encoding,
-                          const bool is_case_insensitive,
-                          const bool is_fixed_string,
-                          scan_callback_function_t f);
+  Obtain a fresh unconfigured scanner program.
 
-Once done adding regular expressions, call finalize_program:
+* `status = lw_scanner_program.add_regex(regex, character_encoding, is_case_insensitive, is_fixed_string, callback_function`
 
-    /**
-     * Finalize the regular expression scanner program used for scanning.
-     * Once finalized, the program becomes valid, cannot be changed, and
-     * may be provided to scanners,
-     *
-     * Parameters:
-     *   is_determinized - false=NFA, true=DFA(pseudo).  Use false.  See
-     *                     liblightgrep.
-     */
-    void finalize_program(bool is_determinized);
+  Add a regular expression to the program.  Parameters are:
 
-Once finalized, you can create scanners and you can no longer add more regular expressions.
+  * `regex` The regular expression, see http://strozfriedberg.github.io/liblightgrep for syntax.
+  * `character_encoding` The character encoding to target the scan for, for example `UTF-8` or `UTF-16LE`.
+  * `is_case_insensitive` True to match upper and lower case, false to match exact case.
+  * `is_fixed_string` False=grep, true=fixed-string.  Use false.
+  * `callback_function` The callback function to call for patterns that match this regular expression.
 
-## Scanners
-Create a scanner object, providing a constant reference to the scanner program and a pointer to your user data:
+* `lw_scanner_program.finalize_program(is_determinized)`
 
-    /**
-     * Instantiate a scanner instance that you can use for scanning.
-     * Fails with assert if scanner_program has not been finalized.
-     *
-     * Parameters:
-     *   scanner_program - The scanner prrogram containing the regex program
-     *           and the function callbacks that the scanner will use.
-     *   user_data - The user data that this scanner will use.  Use it to
-     *           save information about matches.
-     */
-    lw_scanner_t(const lw_scanner_program_t& scanner_program,
-                 void* user_data);
+  Finalize the scanner program.  Once finalized, you can create scanners using `lw_scanner_t` and you can no longer use `lw_scanner_program.add_regex`.  Parameters are:
 
-If the scanner program has not been initialized the scanner will fail.  You may check `program_is_finalized` to see if the scanner initialized correctly:
+  * `is_determinized` False=NFA, true=DFA(pseudo).  Use false.  See [liblightgrep]( https://github.com/LightboxTech/liblightgrep).
 
-    /**
-     * True when the scanner program has been finalized.  The scanner will
-     * fail if the scanner program has not been finalized.
-     */
-    const bool program_is_finalized;
+## The Scanner
+Use lightgrep wrapper scanner `lw_scanner_t` to perform scans on buffers of data.  Interfaces:
 
-You may scan multiple buffers as a data stream.  When done scanning, wrap up any open matches using scan_finalize or scan_fence_finalize.  Here are these interfaces:
+* `lw_scanner = lw_scanner_t(lw_scanner_program, *user_data)`
 
-    /**
-     * Scan bytes of data from a buffer.  Call repeatedly, as needed,
-     * to scan a data stream that is larger than your buffer.
-     *
-     * Parameters:
-     *   stream_offset - The offset into the stream to the start of the buffer.
-     *   buffer - The buffer to scan.
-     *   size - The size, in bytes, of the buffer to scan.
-     *
-     * Returns:
-     *   Nothing, but the associated callback function is called for each
-     *   match.
-     */
-    void scan(uint64_t stream_offset, const char* const buffer, size_t size);
+  Create a lightweight scanner object to use for scanning.  Parameters:
 
-    /**
-     * End scanning, accepting any active hits that are valid.
-     *
-     * Parameters:
-     *   buffer - The buffer to scan.
-     *   size - The size, in bytes, of the buffer to scan.
-     *
-     * Returns:
-     *   Nothing, but the associated callback function is called for each
-     *   active match that is valid.  This can happen when a match being
-     *   tracked could have been longer if there were more data.
-     */
-    void scan_finalize();
+  * `lw_scanner_program` A constant reference to the scanner program.
+  * `*user_data` Your user data containing the context you will need for your callback function to consume your scan hits.
 
-    /**
-     * Scan into more bytes of data in order to find matches that started
-     * before the fence but span across it, then end scanning, accepting
-     * any hits that are valid.
-     *
-     * Parameters:
-     *   stream_offset - The offset into the stream to the start of the buffer.
-     *   buffer - The buffer to scan.
-     *   size - The size, in bytes, of the buffer to scan.
-     *
-     * Returns:
-     *   Nothing, but the associated callback function is called for each
-     *   match that started before the fence.
-     */
-    void scan_fence_finalize(uint64_t stream_offset,
-                             const char* const buffer, size_t size);
+* `is_valid = lw_scanner.program_is_finalized`
+
+  If false, the scanner program has not been initialized and the scanner will fail.  You may check this to see if the scanner initialized correctly.
+
+* `lw_scanner.scan(stream_offset, buffer, size)`
+
+  Scan the `size` bytes of `buffer`.  Use `stream_offset` as the offset to the start of the buffer so that scan hits can know the hit offset with respect to the beginning of the stream rather than with respect to the beginning of the buffer.  Call `scan` repeatedly to scan a stream of buffers.  Hits near the end of a given scanned buffer may not be reported but if the match may extend into the next buffer.  This is good because it ensures the full match can be captured.  These uncompleted matches are captured in the next buffer or are captured during a finalize operation.
+
+* `lw_scanner.scan_finalize()`
+
+  Finalize the scan, capturing any uncompleted matches.
+
+* `lw_scanner.scan_fence_finalize(stream_offset, buffer, size)
+
+  Scan the `size` bytes of `buffer`, using `stream_offset` as the offset to the start of the buffer.  Capture uncompleted hits that start before `buffer` and may extend into the buffer.  Do not capture hits that start in `buffer`; they are past the fence.
+
+* `byte_string = read_buffer(buffer_offset, previous_buffer, previous_buffer_size, buffer, buffer_size, offset, length, padding)`
+
+  This convenience function reads a byte string given a buffer offset, two buffers that may contain the bytes to read, the offset into the buffers, the length to read, and padding bytes:
+
+  * `buffer_offset
+
 
 As a convenience, a read_buffer function is provided to assist callback functions in obtaining match data given the match offset and match size:
 
