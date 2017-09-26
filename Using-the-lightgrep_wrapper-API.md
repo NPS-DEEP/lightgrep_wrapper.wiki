@@ -67,7 +67,7 @@ Use lightgrep wrapper scanner `lw_scanner_t` to perform scans on buffers of data
 
   Finalize the scan, capturing any uncompleted matches.
 
-* `lw_scanner.scan_fence_finalize(stream_offset, buffer, size)
+* `lw_scanner.scan_fence_finalize(stream_offset, buffer, size)`
 
   Scan the `size` bytes of `buffer`, using `stream_offset` as the offset to the start of the buffer.  Capture uncompleted hits that start before `buffer` and may extend into the buffer.  Do not capture hits that start in `buffer`; they are past the fence.
 
@@ -75,46 +75,11 @@ Use lightgrep wrapper scanner `lw_scanner_t` to perform scans on buffers of data
 
   This convenience function reads a byte string given a buffer offset, two buffers that may contain the bytes to read, the offset into the buffers, the length to read, and padding bytes:
 
-  * `buffer_offset
-
-
-As a convenience, a read_buffer function is provided to assist callback functions in obtaining match data given the match offset and match size:
-
-    /**
-     * This convenience function provides a read service for reading
-     * match data in a streaming context.  You provide the buffer
-     * and the previous buffer to read from, the offset to the buffer,
-     * the offset and length of where to read, and any requested
-     * additional padding to read.  The returned data may be smaller
-     * than requested if the span requested is outside the bounds of
-     * the two buffers you provide.
-     *
-     * Two buffers are provided to support stream scanning, where scans
-     * started in one buffer may not be identified until scanning
-     * in the next buffer.  It is your responsibility to provide a large
-     * enough previous buffer in order to read all requested bytes.
-     *
-     * Parameters:
-     *   buffer_offset - The offset to your buffer.
-     *   previous_buffer - The buffer adjacent but before your buffer.
-     *   previous_buffer_size - The size, in bytes, of your previous buffer.
-     *   buffer - The buffer that backs your data being scanned.
-     *   buffer_size - The size, in bytes, of your buffer.
-     *   offset - The offset to the data to read.
-     *   length - The length, in bytes, of the data to read.
-     *   padding - Padding, in bytes, before and after the data to read,
-     *             or 0 for no padding.
-     *
-     * Returns:
-     *   The data from the buffers, which may be incomplete if the buffers
-     *   you provide do not sufficiently back the read you request.
-     */
-    std::string read_buffer(const size_t buffer_offset,
-                            const char* const previous_buffer,
-                            const size_t previous_buffer_size,
-                            const char* const buffer,
-                            const size_t buffer_size,
-                            const size_t offset,
-                            const size_t length,
-                            const size_t padding);
-
+  * `buffer_offset` The stream offset to `buffer`.
+  * `previous_buffer` The buffer before but adjacent to `buffer`
+  * `previous_buffer_size` The size of `previous_buffer`.
+  * `buffer` The buffer that `buffer_offset` points to the beginning of.
+  * `buffer_size` The size of `buffer`.
+  * `offset` The stream offset to the data to read.  Unless constrained by the beginning or end of your stream, the two buffers should fully contain the byte string.
+  * `length` The number of bytes to read.
+  * `padding` The number of padding bytes to read before `offset` and after `offset+length` or `0` for none.  Padding allows context bytes around the match.
