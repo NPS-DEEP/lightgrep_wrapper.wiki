@@ -1,12 +1,12 @@
-The lightgrep_wrapper library provides simple interfaces to the liblightgrep tool available at [[https://github.com/jonstewart/liblightgrep]].  The C++ header file is available at [src/lightgrep_wrapper.hpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/src/lightgrep_wrapper.hpp).  Example usage is available in [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp).
+The *lightgrep_wrapper* library provides simple interfaces to the *liblightgrep* scan tool available at [[https://github.com/jonstewart/liblightgrep]].  The C++ header file is available at [src/lightgrep_wrapper.hpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/src/lightgrep_wrapper.hpp).  Example usage is available in [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp).
 
-Here is the basic lightgrep_wrapper usage workflow:
+Here is the basic *lightgrep_wrapper* usage workflow:
 
-1) Create a lightgrep_wrapper scanner program and configure it with regular expressions and callback functions.
-1) Create scanner instances and scan data streams for matches.  On matches use the `read_buffer` helper function inside your callback function to read actual match data and use your callback function to consume the match.
+1) Create a lightgrep_wrapper scanner program using `lw_scanner_program_t` and configure it with regular expressions and callback functions.
+1) Create scanner instances of `lw_scanner_t` and scan data streams for matches.  On matches, your callback function will be called.  Within your callback function, you may use the `read_buffer` helper function to read actual match data and use your `user_data` to help consume your matches.
 
 # Working with the Callback Function
-Prepare callback functions to go with your regular expressions.  On a regex match, its associated callback function will be called.  Here is the syntax of a callback function:
+Prepare callback functions to go with your regular expressions.  When a scanner finds a regex match, its associated callback function will be called.  Here is the syntax for callback functions:
 
     typedef void (*scan_callback_function_t)(const uint64_t start,
                                              const uint64_t size,
@@ -16,7 +16,7 @@ where
 
 * `start` is the offset of the scan hit with respect to the beginning of your scan stream.
 * `size` is the size of the scan hit.
-* `user_data` is your user data.  You consume the match using information in `user_data`.  In [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp), `user_data` contains buffer pointers suitable for printing matches directly.  In *be_scan* at https://github.com/NPS-DEEP/be_scan/blob/master/src/scanner_data.hpp, `user_data` includes a pointer to a Artifacts queue, and matches are consumed by enqueuing artifacts on this queue which are consumed at its interface layer after the scan completes. 
+* `user_data` is your user data.  You consume the match using information in `user_data`.  In [tests.cpp](https://github.com/NPS-DEEP/lightgrep_wrapper/blob/master/test/tests.cpp), `user_data` contains buffer pointers suitable for printing matches directly.  In *be_scan* at https://github.com/NPS-DEEP/be_scan/blob/master/src/scanner_data.hpp, `user_data` includes a pointer to an Artifacts queue.  The callback function pushes to this Artifacts queue.  The Artifacts queue is consumed when the *be_scan* interface is used to pull from it.
 
 ## The Scanner Program
 Use a scanner program object to build a scanner program.  Here is the constructor:
