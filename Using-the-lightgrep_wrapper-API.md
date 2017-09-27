@@ -5,7 +5,7 @@ Here is the basic *lightgrep_wrapper* usage workflow:
 1) Create a lightgrep_wrapper scanner program using `lw_scanner_program_t` and configure it with regular expressions and callback functions.
 1) Create scanner instances of `lw_scanner_t` and scan data streams for matches.  On matches, your callback function will be called.  Within your callback function, you may use the `read_buffer` helper function to read actual match data and use your `user_data` to help consume your matches.
 
-# Working with the Callback Function
+# Working with Callback Functions
 Prepare callback functions to go with your regular expressions.  When a scanner finds a regex match, its associated callback function will be called.  Here is the syntax for callback functions:
 
     typedef void (*scan_callback_function_t)(const uint64_t start,
@@ -21,7 +21,7 @@ where
 ## The Scanner Program
 The lightgrep wrapper scanner program `lw_scanner_program_t` contains the regular expressions and the callback functions that `scanner_t` scanners will use.  The scanner program has two states:
 * Before `finalize_program`: Call `add_regex` to add regular expressions and callback functions.  You cannot create `scanner_t` objects from scanner programs that have not been finalized.
-* After `finalize_program`: Create `scanner_t` objects that use the scanner program.  Calls to `add_regex` will fail.
+* After `finalize_program`: Create `scanner_t` objects that use the scanner program.  Calls to `add_regex` will return an error.
 
 Here are the `lw_scanner_program_t` interfaces:
 
@@ -37,7 +37,7 @@ Here are the `lw_scanner_program_t` interfaces:
   * `character_encoding` The character encoding to target the scan for, for example `UTF-8` or `UTF-16LE`.
   * `is_case_insensitive` True to match upper and lower case, false to match exact case.
   * `is_fixed_string` False=grep, true=fixed-string.  Use false.
-  * `callback_function` The callback function to call for patterns that match this regular expression.
+  * `callback_function` Your callback function to call for patterns that match this regular expression.
 
 * `lw_scanner_program.finalize_program(is_determinized)`
 
@@ -53,15 +53,15 @@ Use lightgrep wrapper scanner `lw_scanner_t` to perform scans on buffers of data
   Create a lightweight scanner object to use for scanning.  Parameters:
 
   * `lw_scanner_program` A constant reference to the scanner program.
-  * `*user_data` Your user data containing the context you will need for your callback function to consume your scan hits.
+  * `*user_data` A pointer to your user data containing the context you will need for your callback function to consume your scan hits.
 
 * `is_valid = lw_scanner.program_is_finalized`
 
-  If false, the scanner program has not been initialized and the scanner will fail.  You may check this to see if the scanner initialized correctly.
+  Use this to make sure your scanner program was finalized.  If the scanner program has not been finalized then the scanner will fail.  You may check this to see if the scanner initialized correctly.
 
 * `lw_scanner.scan(stream_offset, buffer, size)`
 
-  Scan the `size` bytes of `buffer`.  Use `stream_offset` as the offset to the start of the buffer so that scan hits can know the hit offset with respect to the beginning of the stream rather than with respect to the beginning of the buffer.  Call `scan` repeatedly to scan a stream of buffers.  Hits near the end of a given scanned buffer may not be reported but if the match may extend into the next buffer.  This is good because it ensures the full match can be captured.  These uncompleted matches are captured in the next buffer or are captured during a finalize operation.
+  Scan the `size` bytes of `buffer`.  Use `stream_offset` as the offset to the start of the buffer so that scan hits can know the hit offset with respect to the beginning of the stream.  Call `scan` repeatedly to scan a stream of buffers.  Hits near the end of a given scanned buffer may not be reported because the match may extend into the next buffer.  This is good because it ensures the full match can be captured.  These uncompleted matches are captured while scanning the next buffer or are captured during a finalize operation.
 
 * `lw_scanner.scan_finalize()`
 
@@ -69,17 +69,17 @@ Use lightgrep wrapper scanner `lw_scanner_t` to perform scans on buffers of data
 
 * `lw_scanner.scan_fence_finalize(stream_offset, buffer, size)`
 
-  Scan the `size` bytes of `buffer`, using `stream_offset` as the offset to the start of the buffer.  Capture uncompleted hits that start before `buffer` and may extend into the buffer.  Do not capture hits that start in `buffer`; they are past the fence.
+  Scan the `size` bytes of `buffer`, using `stream_offset` as the offset to the start of the buffer.  Captures uncompleted hits that start before `buffer` and may extend into the buffer.  Does not capture hits that start in `buffer`; they are after the fence.
 
 * `byte_string = read_buffer(buffer_offset, previous_buffer, previous_buffer_size, buffer, buffer_size, offset, length, padding)`
 
-  This convenience function reads a byte string given a buffer offset, two buffers that may contain the bytes to read, the offset into the buffers, the length to read, and padding bytes:
+  This convenience function reads a string of bytes given a buffer offset, two buffers that should enclose the bytes to read, the offset into the buffers to begin the read, the length to read, and padding bytes to read:
 
   * `buffer_offset` The stream offset to `buffer`.
   * `previous_buffer` The buffer before but adjacent to `buffer`
   * `previous_buffer_size` The size of `previous_buffer`.
   * `buffer` The buffer that `buffer_offset` points to the beginning of.
   * `buffer_size` The size of `buffer`.
-  * `offset` The stream offset to the data to read.  Unless constrained by the beginning or end of your stream, the two buffers should fully contain the byte string.
+  * `offset` The stream offset to the data to read.  Unless constrained by the beginning or end of your stream, the two buffers should fully contain the byte string to read.
   * `length` The number of bytes to read.
-  * `padding` The number of padding bytes to read before `offset` and after `offset+length` or `0` for none.  Padding allows context bytes around the match.
+  * `padding` The number of padding bytes to read before `offset` and after `offset+length` or `0` for none.  Padding allows context bytes around the match being read.
